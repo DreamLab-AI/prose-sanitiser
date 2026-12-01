@@ -16,6 +16,9 @@
 //! the legacy `slop-ignore` marker, spans the HTML-comment directives suppress,
 //! paragraphs the language filter does not read as English, rules the
 //! configuration disables, and findings below the severity floor.
+//! The never-prose lines are excluded from the delegated UK-English findings
+//! as well: those rules read the whole document for context, and a code fence
+//! or a blockquote is not prose to them either.
 //!
 //! # Delegation
 //!
@@ -40,6 +43,25 @@
 //!     &Config::new(),
 //! );
 //! assert!(suppressed.is_empty());
+//! ```
+//!
+//! The never-prose skip reaches the delegated UK-English rules too: a US
+//! spelling inside a fenced code block or a blockquote reports nothing,
+//! while the same spelling in running prose still does.
+//!
+//! ```
+//! use prose_sanitiser_core::{Check, Config};
+//! use prose_sanitiser_slop::SlopChecker;
+//! use prose_sanitiser_uk::US_SPELLING_ID;
+//!
+//! let fenced = "```css\n.color { color: red; }\n```\n";
+//! assert!(SlopChecker::new().check(fenced, &Config::new()).is_empty());
+//!
+//! let quoted = "> The color of the center panel.\n";
+//! assert!(SlopChecker::new().check(quoted, &Config::new()).is_empty());
+//!
+//! let findings = SlopChecker::new().check("The color of the center panel.", &Config::new());
+//! assert!(findings.iter().any(|f| f.rule_id == US_SPELLING_ID));
 //! ```
 
 use prose_sanitiser_core::{Check, Config, Finding, Span, Suppressions};
@@ -131,6 +153,9 @@ impl Check for SlopChecker {
         let mut findings = Vec::new();
         let mut offset = 0usize;
         let mut in_fence = false;
+        // Byte ranges of the lines this scan skips as never prose (code
+        // fences and blockquotes), re-applied to the delegated UK findings.
+        let mut skipped = Vec::new();
 
         for raw_line in document.split_inclusive('\n') {
             let line = raw_line.trim_end_matches(['\n', '\r']);
@@ -140,9 +165,14 @@ impl Check for SlopChecker {
             let stripped = line.trim();
             if stripped.starts_with("```") || stripped.starts_with("~~~") {
                 in_fence = !in_fence;
+                skipped.push(line_start..line_start + line.len());
                 continue;
             }
-            if in_fence || stripped.starts_with('>') || line.to_lowercase().contains(IGNORE_MARK) {
+            if in_fence || stripped.starts_with('>') {
+                skipped.push(line_start..line_start + line.len());
+                continue;
+            }
+            if line.to_lowercase().contains(IGNORE_MARK) {
                 continue;
             }
             if !config.language.offset_is_english(&english, line_start) {
@@ -183,12 +213,17 @@ impl Check for SlopChecker {
         // The UK-English rules are owned by `prose-sanitiser-uk` and run over
         // the whole document, because sense disambiguation and the gazetteer
         // both need more context than one line.
+        // The never-prose lines the per-line scan skipped are excluded from
+        // their findings here by byte range, so a code fence or a blockquote
+        // is not prose to these rules either.
         if RULES.iter().any(|rule| rule.is_delegated()) {
             for finding in uk::checker().check(document, config) {
+                let in_skipped = skipped.iter().any(|r| r.contains(&finding.span.start));
                 if !suppressions.suppresses(&finding.rule_id, finding.span)
                     && config
                         .language
                         .offset_is_english(&english, finding.span.start)
+                    && !in_skipped
                 {
                     findings.push(finding);
                 }
