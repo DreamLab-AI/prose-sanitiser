@@ -131,6 +131,10 @@ impl Check for SlopChecker {
         let mut findings = Vec::new();
         let mut offset = 0usize;
         let mut in_fence = false;
+        // Byte ranges of the lines carrying the legacy ignore marker. The
+        // per-line rules skip those lines below; the whole-document UK
+        // delegation cannot see the marker, so it consults this list instead.
+        let mut marker_lines: Vec<(usize, usize)> = Vec::new();
 
         for raw_line in document.split_inclusive('\n') {
             let line = raw_line.trim_end_matches(['\n', '\r']);
@@ -142,7 +146,11 @@ impl Check for SlopChecker {
                 in_fence = !in_fence;
                 continue;
             }
-            if in_fence || stripped.starts_with('>') || line.to_lowercase().contains(IGNORE_MARK) {
+            let carries_marker = line.to_lowercase().contains(IGNORE_MARK);
+            if carries_marker {
+                marker_lines.push((line_start, line_start + line.len()));
+            }
+            if in_fence || stripped.starts_with('>') || carries_marker {
                 continue;
             }
             if !config.language.offset_is_english(&english, line_start) {
@@ -182,10 +190,16 @@ impl Check for SlopChecker {
 
         // The UK-English rules are owned by `prose-sanitiser-uk` and run over
         // the whole document, because sense disambiguation and the gazetteer
-        // both need more context than one line.
+        // both need more context than one line. Code and quotations are
+        // excluded on that side; the legacy ignore marker is this crate's
+        // alone, so the delegation applies it here.
         if RULES.iter().any(|rule| rule.is_delegated()) {
             for finding in uk::checker().check(document, config) {
+                let on_marker_line = marker_lines
+                    .iter()
+                    .any(|&(start, end)| finding.span.start >= start && finding.span.start < end);
                 if !suppressions.suppresses(&finding.rule_id, finding.span)
+                    && !on_marker_line
                     && config
                         .language
                         .offset_is_english(&english, finding.span.start)
@@ -212,3 +226,31 @@ impl Check for SlopChecker {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod delegation_tests {
+    use super::*;
+
+    #[test]
+    fn the_legacy_ignore_marker_silences_delegated_uk_findings() {
+        // The per-line rules leave a line carrying the legacy marker alone;
+        // the delegated UK rules must not re-report it.
+        let ignored = format!("We delve into the color {IGNORE_MARK}.");
+        let document = format!("{ignored}\nThe color is wrong.");
+        let findings = SlopChecker::new().check(&document, &Config::new());
+
+        // Nothing at all is reported from the marked line: this pins the
+        // per-line skip and the delegation's new one together.
+        assert!(findings
+            .iter()
+            .all(|finding| finding.span.start > ignored.len()));
+
+        // The unmarked line still reports its spelling.
+        let us: Vec<_> = findings
+            .iter()
+            .filter(|finding| finding.rule_id == uk::US_SPELLING_ID)
+            .collect();
+        assert_eq!(us.len(), 1);
+        assert_eq!(us[0].matched, "color");
+    }
+}
