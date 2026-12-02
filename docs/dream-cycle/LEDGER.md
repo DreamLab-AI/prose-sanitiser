@@ -41,3 +41,4 @@ One row per night the dream engine runs on this repository (nominated 2026-10-24
 | 2026-11-29 | cli-and-server | mistyped /clean options now 400; "true" used to flip keep_non_ai_metadata | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/31 | yes | ACCEPT |  | d88147cb352d |  |  |  |
 | 2026-11-30 | unicode-surgery | VETOED: Syriac Supplement (U+0860-086F) added to is_rtl_char; its bidi marks… | NONE | VETOED | yes | REJECT |  | d22aaf43b193 |  |  |  |
 | 2026-12-01 | slop-rules | delegated UK findings skip code fences and blockquotes, like the per-line scan | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/32 | yes | ACCEPT |  | 85f640b9d2e3 |  |  |  |
+| 2026-12-02 | uk-english | delegated UK findings skip lines carrying the legacy slop-ignore marker | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/33 | yes | ACCEPT |  | 89fbee5dffe2 |  |  |  |
