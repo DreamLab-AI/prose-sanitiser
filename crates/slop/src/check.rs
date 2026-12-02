@@ -241,7 +241,9 @@ mod delegation_tests {
 
         // Nothing at all is reported from the marked line: this pins the
         // per-line skip and the delegation's new one together.
-        assert!(findings.iter().all(|finding| finding.span.start > ignored.len()));
+        assert!(findings
+            .iter()
+            .all(|finding| finding.span.start > ignored.len()));
 
         // The unmarked line still reports its spelling.
         let us: Vec<_> = findings
