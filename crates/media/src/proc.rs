@@ -176,15 +176,26 @@ pub fn run_capture(
     let started = Instant::now();
     let mut child = command.spawn().map_err(RunError::Spawn)?;
 
-    // Feed stdin on this thread (bounded by the data the caller provided).
-    if let Some(data) = stdin_data {
-        if let Some(mut stdin) = child.stdin.take() {
+    // Feed stdin on a dedicated thread. Inline, this write would block until
+    // the child drained the pipe, and while it blocked the timeout loop
+    // below would not exist: a child that fills its stdout pipe before
+    // reading its stdin deadlocks the write against the undrained pipes, and
+    // a child that never reads suspends the wall-clock budget indefinitely.
+    // The feeder writes only the bounded bytes the caller provided, and
+    // dropping the handle inside the thread gives the child EOF. On a
+    // timeout its handle is dropped unjoined: the killed child closes the
+    // pipe, but a surviving grandchild could hold the read end open.
+    let stdin_feeder = stdin_data.map(|data| {
+        let stdin = child.stdin.take();
+        let data = data.to_vec();
+        std::thread::spawn(move || {
             // A child that exits before reading everything is not an error here;
             // its exit status and output are what the caller inspects.
-            let _ = stdin.write_all(data);
-        }
-        // Drop stdin so the child sees EOF.
-    }
+            if let Some(mut stdin) = stdin {
+                let _ = stdin.write_all(&data);
+            }
+        })
+    });
 
     // Drain stdout and stderr concurrently on separate threads, each capped.
     let stdout_pipe = child.stdout.take();
@@ -214,6 +225,15 @@ pub fn run_capture(
     let stderr = stderr_handle
         .join()
         .map_err(|_| RunError::Spawn(io::Error::other("stderr reader panicked")))??;
+
+    // The child has exited, so the feeder's write has completed or failed;
+    // join it alongside the drains. A grandchild that inherited stdin could
+    // delay this join exactly as it could delay theirs.
+    if let Some(feeder) = stdin_feeder {
+        // The feeder cannot panic: its only fallible call is ignored on
+        // purpose, so its join result carries no information.
+        let _ = feeder.join();
+    }
 
     Ok(Output {
         status,
@@ -306,6 +326,24 @@ mod tests {
             Rlimits::default_child(),
             Duration::from_millis(200),
             None,
+        )
+        .unwrap_err();
+        assert!(matches!(error, RunError::TimedOut(_)));
+    }
+
+    #[test]
+    fn run_capture_timeout_covers_a_stdin_write_the_child_never_drains() {
+        // The child never reads stdin, so an inline write would still be
+        // blocked on a full pipe when the timeout should already have fired:
+        // the wall-clock budget must cover the stdin write too.
+        let sh = which("sh").unwrap();
+        let payload = vec![b'a'; 256 * 1024];
+        let error = run_capture(
+            &sh,
+            &["-c".into(), "sleep 30".into()],
+            Rlimits::default_child(),
+            Duration::from_millis(200),
+            Some(&payload),
         )
         .unwrap_err();
         assert!(matches!(error, RunError::TimedOut(_)));
