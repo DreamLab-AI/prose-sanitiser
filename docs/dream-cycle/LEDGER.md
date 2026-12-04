@@ -43,3 +43,4 @@ One row per night the dream engine runs on this repository (nominated 2026-10-24
 | 2026-12-01 | slop-rules | delegated UK findings skip code fences and blockquotes, like the per-line scan | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/32 | yes | ACCEPT |  | 85f640b9d2e3 |  |  |  |
 | 2026-12-02 | uk-english | delegated UK findings skip lines carrying the legacy slop-ignore marker | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/33 | yes | ACCEPT |  | 89fbee5dffe2 |  |  |  |
 | 2026-12-03 | media-provenance | run_capture's stdin write moved to a thread; timeout now covers stdin feeds | NONE | https://github.com/DreamLab-AI/prose-sanitiser/pull/34 | yes | ACCEPT |  | 5104b521a230 |  |  |  |
+| 2026-12-04 | cli-and-server | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 05e11e289d6a |  |  |  |
