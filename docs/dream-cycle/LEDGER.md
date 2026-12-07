@@ -46,3 +46,4 @@ One row per night the dream engine runs on this repository (nominated 2026-10-24
 | 2026-12-04 | cli-and-server | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 05e11e289d6a |  |  |  |
 | 2026-12-05 | unicode-surgery | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | ed478cd08c41 |  |  |  |
 | 2026-12-06 | slop-rules | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 000bc93c04e4 |  |  |  |
+| 2026-12-07 | uk-english | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | f2b4b85c613f |  |  |  |
