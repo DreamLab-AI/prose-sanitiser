@@ -7,6 +7,25 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Changed
+
+- **`/clean` refuses a mistyped option with `400`.** A string `"true"` was read
+  as `false`, so `keep_non_ai_metadata: "true"` stripped the metadata the client
+  asked to keep. `null` still means absent.
+- **UK-English rules skip the lines the slop scan skips**: code fences,
+  blockquotes and lines carrying the legacy ignore marker.
+- **A bare pair after a do-pseudocleft reads as a verb** (`All he does is
+  practise`). A plain copula keeps the noun.
+
+### Fixed
+
+- **A child's timeout covers its stdin.** `run_capture` wrote stdin before the
+  timer loop started, so a child that never read it could block for ever.
+- **Rewrite responses are capped at 64 MiB**; the body was read without limit.
+- **Marker collisions no longer drop image data**: PNG keeps `acTL`, `fcTL`,
+  `fdAT`, `bKGD` and `sBIT`, and WebP keeps `ICCP`.
+- **One ideographic variation selector after a CJK ideograph is kept.**
+
 ## [0.1.7] - 2026-11-21
 
 ### Security
