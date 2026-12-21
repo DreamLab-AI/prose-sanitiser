@@ -39,5 +39,8 @@ fn utilisation_noun_is_not_a_verb_form() {
 fn widening_ships_with_version_bump() {
     assert_eq!(RULESET_VERSION, "2026.12.21");
     assert_eq!(RULESET_REVIEWED, "2026-12-21");
-    assert_eq!(prose_sanitiser_slop::rules::CHANGELOG[0].version, RULESET_VERSION);
+    assert_eq!(
+        prose_sanitiser_slop::rules::CHANGELOG[0].version,
+        RULESET_VERSION
+    );
 }
