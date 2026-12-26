@@ -12,6 +12,8 @@
 
 ---
 
+**Review a publication before sharing it.** Check a file or directory for wording, invisible characters and embedded metadata. The [CLI guide](README-CLI.md) lists the individual checks and exit codes so a build can distinguish editorial findings from a failed run.
+
 ## What is prose-sanitiser?
 
 Two jobs. Make prose read as though a competent human with opinions decided
