@@ -606,6 +606,28 @@ pub fn handle_clean(data: &[u8], name: &str, body: &Value) -> Result<Value, Hand
     }
     let flag = |key: &str| options.get(key).and_then(Value::as_bool).unwrap_or(false);
 
+    // A known option with a mistyped value is the caller's fault and must be
+    // refused exactly as an unknown option name is: `flag` reads a string
+    // "true" as `false`, which would silently skip a cleaning option and, for
+    // `keep_non_ai_metadata`, strip metadata the client asked to keep.
+    const BOOLEAN_CLEAN_OPTIONS: &[&str] = &[
+        "nfkc",
+        "aggressive_homoglyphs",
+        "keep_non_ai_metadata",
+        "strip_all_metadata",
+        "also_layer_a_text",
+    ];
+    for option in BOOLEAN_CLEAN_OPTIONS {
+        let mistyped = options
+            .get(*option)
+            .is_some_and(|value| !value.is_boolean() && !value.is_null());
+        if mistyped {
+            return Err(HandlerError::BadRequest(format!(
+                "option {option} must be a boolean"
+            )));
+        }
+    }
+
     let dir = tempfile::Builder::new()
         .prefix("wm-clean-")
         .tempdir()
@@ -737,3 +759,43 @@ pub fn app(state: ServerState) -> Router {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod option_type_tests {
+    use super::*;
+    use serde_json::json;
+
+    /// A mistyped boolean option must be refused with a `400`, exactly as an
+    /// unknown option name is, instead of being silently read as `false` —
+    /// which for `keep_non_ai_metadata` would strip metadata the client asked
+    /// to keep.
+    #[test]
+    fn mistyped_boolean_option_is_refused() {
+        let body = json!({
+            "file": "aGVsbG8gd29ybGQ=",
+            "name": "note.txt",
+            "options": {"keep_non_ai_metadata": "true"},
+        });
+        match handle_clean(b"hello world", "note.txt", &body) {
+            Err(HandlerError::BadRequest(message)) => {
+                assert!(message.contains("keep_non_ai_metadata"), "{message}");
+            }
+            other => panic!("expected a bad request, got {other:?}"),
+        }
+    }
+
+    /// Correctly typed options, and a null standing in for an absent one, keep
+    /// the successful path.
+    #[test]
+    fn boolean_and_null_options_still_clean() {
+        let body = json!({
+            "file": "aGVsbG8gd29ybGQ=",
+            "name": "note.txt",
+            "options": {"nfkc": true, "aggressive_homoglyphs": null},
+        });
+        let report = handle_clean(b"hello world", "note.txt", &body)
+            .expect("a well-formed clean request succeeds");
+        assert_eq!(report.get("kind"), Some(&json!("text")));
+        assert_eq!(report.get("ok"), Some(&json!(true)));
+    }
+}

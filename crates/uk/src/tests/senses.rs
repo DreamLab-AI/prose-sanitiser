@@ -317,3 +317,24 @@ fn a_determiner_still_outranks_a_content_word() {
         Verdict::CorrectAsWritten
     );
 }
+
+#[test]
+fn a_noun_after_doing_or_done_is_left_alone() {
+    // "All he does is practise" is a do-pseudocleft; these are not. The word
+    // before the copula is a participle, and the pair is what was being done.
+    for document in [
+        "What we are doing is practice for the exam.",
+        "All the work we have done is practice.",
+        "The training he has done was practice for the final.",
+    ] {
+        assert_eq!(
+            verdict(document, "practice"),
+            Verdict::CorrectAsWritten,
+            "{document}"
+        );
+    }
+    assert!(suggests(
+        &verdict("What she is doing is license fraud.", "license"),
+        "licence"
+    ));
+}
