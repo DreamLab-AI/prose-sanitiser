@@ -24,10 +24,6 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - **Rewrite responses are capped at 64 MiB**; the body was read without limit.
 - **Marker collisions no longer drop image data**: PNG keeps `acTL`, `fcTL`,
   `fdAT`, `bKGD` and `sBIT`, and WebP keeps `ICCP`.
-- **One variation selector after a CJK ideograph is kept by a clean**, and
-  inspection reports it as `ideographic_selector`. The pair is not checked
-  against the registered sequences, so text can still hide a byte per
-  ideograph; `--strip-emoji-glue` strips it.
 
 ## [0.1.7] - 2026-11-21
 
