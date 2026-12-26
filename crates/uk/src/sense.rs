@@ -108,8 +108,9 @@ const COPULAS: &[&str] = &[
 const BE_COPULAS: &[&str] = &["am", "is", "are", "was", "were", "be", "been", "being"];
 
 /// The forms of *do* that can close the clause before a copula in a
-/// do-pseudocleft.
-const DO_FORMS: &[&str] = &["do", "does", "did", "doing", "done"];
+/// do-pseudocleft. *Doing* and *done* are left out: what follows them is
+/// usually a noun (*what we are doing is practice for the exam*).
+const DO_FORMS: &[&str] = &["do", "does", "did"];
 
 /// Prepositions that make the following word a noun.
 const PREPOSITIONS: &[&str] = &[

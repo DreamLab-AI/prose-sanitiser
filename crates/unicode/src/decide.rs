@@ -335,10 +335,9 @@ pub fn decide(
         // registered as a unit, and stripping the selector silently changes
         // the glyph the ideograph renders with. Two or more selectors after
         // the same base are a smuggled payload, and the payload pass strips
-        // that run regardless of this keep.
-        if (0xE0100..=0xE01EF).contains(&codepoint)
-            && previous_kept.map(is_cjk_ideographic).unwrap_or(false)
-        {
+        // that run regardless of this keep. The pair is not checked against
+        // the registered sequences, so inspection reports what is kept here.
+        if is_ideographic_selector(unit, previous_kept) {
             return keep;
         }
         // U+3164 and U+FFA0 are kept only after a jamo of their own
@@ -392,15 +391,27 @@ pub fn decide(
     keep
 }
 
-/// Whether `unit` is a CJK ideograph in the extension-A, unified or
-/// compatibility ideograph blocks, any of which can head an ideographic
+/// Whether `unit` is a supplementary variation selector directly after a CJK
+/// ideograph: the shape of an ideographic variation sequence, and equally of a
+/// payload spread one selector per ideograph. Cleaning keeps it; inspection
+/// reports it as `ideographic_selector`.
+pub fn is_ideographic_selector(unit: Unit, previous_kept: Option<Unit>) -> bool {
+    unit.as_char()
+        .is_some_and(|c| VS_SUPPLEMENT.contains(&(c as u32)))
+        && previous_kept.is_some_and(is_cjk_ideographic)
+}
+
+/// Whether `unit` is a CJK ideograph in the unified, compatibility or
+/// supplementary-plane ideograph blocks, any of which can head an ideographic
 /// variation sequence.
 fn is_cjk_ideographic(unit: Unit) -> bool {
     let Some(character) = unit.as_char() else {
         return false;
     };
     let codepoint = character as u32;
-    (0x3400..=0x9FFF).contains(&codepoint) || (0xF900..=0xFAFF).contains(&codepoint)
+    (0x3400..=0x9FFF).contains(&codepoint)
+        || (0xF900..=0xFAFF).contains(&codepoint)
+        || (0x20000..=0x3FFFD).contains(&codepoint)
 }
 
 /// `U+XXXX NAME (Cc)` — the Python `_char_label`.
@@ -427,7 +438,7 @@ pub fn char_label(unit: Unit) -> String {
 
 /// Layer A hits are edit-based carriers; space homoglyphs are weaker context.
 pub fn hit_confidence(kind: &str) -> &'static str {
-    if kind == "space" || kind == "soft_hyphen" {
+    if matches!(kind, "space" | "soft_hyphen" | "ideographic_selector") {
         "informational"
     } else {
         "probable"
@@ -528,6 +539,11 @@ mod tests {
     fn keeps_an_ideographic_variation_selector_after_an_ideograph() {
         assert_eq!(
             decide_char('\u{E0100}', Some('\u{845B}')).action,
+            Action::Keep
+        );
+        // Extension B and later live in the supplementary planes.
+        assert_eq!(
+            decide_char('\u{E0100}', Some('\u{20B9F}')).action,
             Action::Keep
         );
         assert_eq!(decide_char('\u{E0100}', Some('a')).action, Action::Strip);

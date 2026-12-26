@@ -97,7 +97,7 @@ pub use rules::{FIXABILITY, RULES};
 const BASE_NOTES: [&str; 5] = [
     "Layer A only: invisible/format Unicode, smuggled payloads and homoglyphs (edit-based carriers).",
     "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
-    "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, reserved_ignorable, noncharacter, space, confusable, other_cf.",
+    "Inspect kinds: strip, bidi, tag_chars, variation_selector, ideographic_selector, zwj_family, private_use, reserved_ignorable, noncharacter, space, confusable, other_cf.",
     "Load-bearing invisibles are preserved by default: emoji glue (ZWJ/VS after an emoji base), script joiners (ZWNJ/ZWJ inside complex scripts), RGI flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo and blank fillers), visible-layout format controls next to their own script (Egyptian quadrat, Duployan shorthand, musical beam/tie/slur), orthographic Arabic/Syriac Cf marks, and balanced bidi controls in text that contains RTL script. Use --strip-emoji-glue for paranoid mode (strips them all).",
     "Homoglyphs are judged by UTS #39 skeleton plus mixed-script and Identifier_Status context, not by a hand-written table; see the `confusables` module for the one documented gap.",
 ];
@@ -325,6 +325,13 @@ pub fn inspect_text_with(units: &[Unit], options: InspectOptions) -> TextInspect
         // is never counted alongside the mechanical certainties.
         if decide::is_soft_hyphen(unit) {
             push(codepoint, "soft_hyphen", offset);
+            previous_kept = Some(unit);
+            continue;
+        }
+        // Kept by a clean, because it can choose the glyph, but reported: one
+        // selector per ideograph also carries a byte per character.
+        if !options.strip_emoji_glue && decide::is_ideographic_selector(unit, previous_kept) {
+            push(codepoint, "ideographic_selector", offset);
             previous_kept = Some(unit);
             continue;
         }

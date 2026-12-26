@@ -316,3 +316,26 @@ fn an_ideographic_variation_sequence_survives_but_a_chain_does_not() {
     let (output, _) = clean_text(&units(&chain), CleanOptions::default());
     assert!(crate::stego::scan(&output).is_empty());
 }
+
+#[test]
+fn a_payload_spread_one_selector_per_ideograph_is_reported() {
+    let text: String = b"hidden payload!!"
+        .iter()
+        .flat_map(|byte| ['\u{845B}', crate::stego::byte_to_variation_selector(*byte)])
+        .collect();
+    // No run of selectors, so the payload scan sees nothing to decode.
+    assert!(crate::stego::scan(&units(&text)).is_empty());
+    let report = inspect_text(&units(&text), false, false);
+    assert_eq!(report.suspicious_total, 16);
+    assert!(report
+        .hits
+        .iter()
+        .all(|hit| hit.kind == "ideographic_selector"));
+    // The clean keeps what the inspection reports, unless told otherwise.
+    assert_eq!(cleaned(&text, CleanOptions::default()), text);
+    let strict = CleanOptions {
+        strip_emoji_glue: true,
+        ..CleanOptions::default()
+    };
+    assert_eq!(cleaned(&text, strict), "\u{845B}".repeat(16));
+}

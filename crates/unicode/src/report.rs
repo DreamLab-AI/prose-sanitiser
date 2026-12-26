@@ -18,8 +18,8 @@ pub struct CharHit {
     pub label: String,
     /// How many times it occurred.
     pub count: usize,
-    /// strip | bidi | tag_chars | variation_selector | zwj_family | private_use
-    /// | reserved_ignorable | noncharacter | space | confusable | other_cf
+    /// strip | bidi | tag_chars | variation_selector | ideographic_selector
+    /// | zwj_family | private_use | reserved_ignorable | noncharacter | space | confusable | other_cf
     pub kind: &'static str,
     /// Character offsets, capped at ten.
     pub samples: Vec<usize>,
