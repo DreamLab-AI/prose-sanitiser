@@ -45,14 +45,20 @@ operating point, and the numbers are below.
 
 prose-sanitiser is one component of
 **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)**, a federated
-human-AI mesh. It was extracted from agentbox (the sovereign agent runtime) into
+human-AI mesh. It was extracted from Agentbox (the former agent runtime) into
 its own repository for independent publication on crates.io.
 
 | Sibling | Relationship |
 |:--------|:-------------|
-| [agentbox](https://github.com/DreamLab-AI/agentbox) | Consumes the binaries via a pinned Nix derivation and the `prose-sanitiser` skill. The SARIF output feeds agentbox's code-scanning surface |
+| [Stratum](https://github.com/DreamLab-AI/stratum) | Operators can package the commands for a workspace. The same checks run locally or in CI. |
 | [loom](https://github.com/DreamLab-AI/loom) | Uses the evaluator's measurement-and-disclosure style as a model for its own benchmark presentation |
 | [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon; the maturity vocabulary and ADR registry that govern this crate's publication |
+
+### Review a release document
+
+Keep the author’s Markdown and the exported PDF. Inspect the Markdown for unexpected characters and review each finding in context. A joiner may be essential to a name or script. Inspect the PDF separately for document properties that the export added.
+
+Make any changes on a copy, compare the visible text, check links and citations, then inspect the final export again. If a document is signed, make the edits before signing. For [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) architecture notes, the linked decision and revision are part of the evidence a reader needs.
 
 ## Architecture
 
