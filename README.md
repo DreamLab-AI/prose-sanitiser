@@ -8,11 +8,11 @@
 [![crates.io](https://img.shields.io/crates/v/prose-sanitiser?style=flat-square)](https://crates.io/crates/prose-sanitiser)
 [![CI](https://img.shields.io/github/actions/workflow/status/DreamLab-AI/prose-sanitiser/ci.yml?style=flat-square)](https://github.com/DreamLab-AI/prose-sanitiser/actions)
 
+[What it is](#what-is-prose-sanitiser) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-prose-sanitiser-sits-in-the-ecosystem) · [CLI guide](README-CLI.md)
+
 </div>
 
 ---
-
-**Review a publication before sharing it.** Check a file or directory for wording, invisible characters and embedded metadata. The [CLI guide](README-CLI.md) lists the individual checks and exit codes so a build can distinguish editorial findings from a failed run.
 
 ## What is prose-sanitiser?
 
@@ -43,22 +43,14 @@ operating point, and the numbers are below.
 
 ## Where prose-sanitiser sits in the ecosystem
 
-prose-sanitiser is one component of
-**[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)**, a federated
-human-AI mesh. It was extracted from Agentbox (the former agent runtime) into
-its own repository for independent publication on crates.io.
+`prose-sanitiser` (`v0.1.7`) is the publication-hygiene component of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for independent crates.io publication.
 
 | Sibling | Relationship |
 |:--------|:-------------|
-| [Stratum](https://github.com/DreamLab-AI/stratum) | Operators can package the commands for a workspace. The same checks run locally or in CI. |
-| [loom](https://github.com/DreamLab-AI/loom) | Uses the evaluator's measurement-and-disclosure style as a model for its own benchmark presentation |
-| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon; the maturity vocabulary and ADR registry that govern this crate's publication |
-
-### Review a release document
-
-Keep the author’s Markdown and the exported PDF. Inspect the Markdown for unexpected characters and review each finding in context. A joiner may be essential to a name or script. Inspect the PDF separately for document properties that the export added.
-
-Make any changes on a copy, compare the visible text, check links and citations, then inspect the final export again. If a document is signed, make the edits before signing. For [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) architecture notes, the linked decision and revision are part of the evidence a reader needs.
+| [VisionFlow](https://github.com/DreamLab-AI/VisionFlow) | Ecosystem canon, maturity vocabulary and master diagram corpus (`docs/diagrams/prose-sanitiser/`) |
+| [Stratum](https://github.com/DreamLab-AI/stratum) (`0.1.0-alpha.31`) | Packages prose-sanitiser checks and publishing workflows inside optional workspace skill modules |
+| [Vellum](https://github.com/DreamLab-AI/vellum-markdown-editor) (`0.6.0`) | Markdown authoring surface whose drafts and exports can be audited with `sanitise` before publication |
+| [Loom](https://github.com/DreamLab-AI/loom) | Shares the same measurement-and-disclosure benchmark style |
 
 ## Architecture
 
