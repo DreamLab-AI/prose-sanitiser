@@ -3,7 +3,9 @@ name = "prose-sanitiser-server"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# Own work: MIT OR Apache-2.0. Parts from watermarks-remover: MIT.
+# See NOTICE.
+license = "(MIT OR Apache-2.0) AND MIT"
 repository.workspace = true
 description = "HTTP service exposing the prose-sanitiser cleaning pipeline."
 keywords = ["sanitiser", "provenance", "http", "axum", "service"]

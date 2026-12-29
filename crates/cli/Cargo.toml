@@ -3,7 +3,9 @@ name = "prose-sanitiser"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# Own work: MIT OR Apache-2.0. Parts from watermarks-remover and claudish-to-english: MIT.
+# See NOTICE.
+license = "(MIT OR Apache-2.0) AND MIT"
 repository.workspace = true
 description = "Deterministic AI-provenance sanitiser for agentbox: invisible-Unicode and homoglyph surgery, PNG/JPEG/WebP metadata stripping, container (SVG/PDF/DOCX/ODT/HTML/Markdown) scrubbing, slop scanning and UK-English enforcement, as CLIs."
 keywords = ["sanitiser", "provenance", "unicode", "metadata", "cli"]

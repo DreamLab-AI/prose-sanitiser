@@ -71,16 +71,23 @@ file is anonymous.
 
 ## Licence
 
-**MIT OR Apache-2.0**, at your option.
+The project's own work is **MIT OR Apache-2.0**, at your option.
 
 Copyright (c) 2026 DreamLab AI Consulting Ltd and contributors. The full texts
 are in [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE)
 beside this file, and both ship inside the published archive.
+
+Parts of this crate are ported from
+[watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) by
+Guillaume Meyer and contributors (MIT). Those parts stay under that licence, so
+the package as a whole is `(MIT OR Apache-2.0) AND MIT`. [`NOTICE`](NOTICE) lists
+the files; the text is in
+[`LICENSE-watermarks-remover`](LICENSE-watermarks-remover).
 
 This crate was extracted from the agentbox `services/prose-sanitiser` tree,
 where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
 permissive per crate while the containing repository stays AGPL-3.0-only. That
 is not a contradiction — the AGPL governs the aggregate hosted service, not the
 licence of each part, and the grant travels with the crate. Since extraction
-this repository is `MIT OR Apache-2.0` throughout, so the grant no longer sits
-inside a copyleft aggregate at all.
+the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
+longer sits inside a copyleft aggregate at all.

@@ -428,13 +428,18 @@ Copyright (c) 2026 DreamLab AI Consulting Ltd and contributors. The full texts
 are in [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE)
 beside this file, and both ship inside the published archive.
 
+The rule set of the `design` scanner is adapted from
+[Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0):
+17 of its 20 rule names, and some thresholds and font names, are the same.
+[`NOTICE`](NOTICE) gives the details and carries that project's own notice.
+
 This crate was extracted from the agentbox `services/prose-sanitiser` tree,
 where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
 permissive per crate while the containing repository stays AGPL-3.0-only. That
 is not a contradiction — the AGPL governs the aggregate hosted service, not the
 licence of each part, and the grant travels with the crate. Since extraction
-this repository is `MIT OR Apache-2.0` throughout, so the grant no longer sits
-inside a copyleft aggregate at all.
+the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
+longer sits inside a copyleft aggregate at all.
 ## Publishing checklist
 
 Publication candidate. Before `cargo publish`:
