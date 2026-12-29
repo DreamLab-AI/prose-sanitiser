@@ -1,6 +1,6 @@
 # prose-sanitiser-unicode
 
-Layer A of [prose-sanitiser](https://github.com/DreamLab-AI/agentbox): deterministic
+Layer A of [prose-sanitiser](https://github.com/DreamLab-AI/prose-sanitiser): deterministic
 invisible-Unicode, steganographic-payload and homoglyph surgery on plain text.
 
 No model, no network, no subprocesses. Every decision is a classification of a
@@ -135,21 +135,15 @@ the package as a whole is `(MIT OR Apache-2.0) AND MIT`. [`NOTICE`](NOTICE) list
 the files; the text is in
 [`LICENSE-watermarks-remover`](LICENSE-watermarks-remover).
 
-This crate was extracted from the agentbox `services/prose-sanitiser` tree,
-where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
-permissive per crate while the containing repository stays AGPL-3.0-only. That
-is not a contradiction — the AGPL governs the aggregate hosted service, not the
-licence of each part, and the grant travels with the crate. Since extraction
-the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
-longer sits inside a copyleft aggregate at all.
+This crate was extracted from an earlier project of ours, now retired. The
+project's own work is `MIT OR Apache-2.0`.
+
 ## Publishing checklist
 
 Publication candidate. Before `cargo publish`:
 
-- [x] **Licence position settled.** `MIT OR Apache-2.0` for the project's own work, per
-      [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) (2026-09-03, accepted), and unconditionally so
-      since extraction: this repository is permissive throughout, with no
-      copyleft aggregate above it. `LICENSE-MIT` and `LICENSE-APACHE` present
+- [x] **Licence position settled.** `MIT OR Apache-2.0` for the project's own work,
+      decided 3 September 2026. `LICENSE-MIT` and `LICENSE-APACHE` present
       beside every crate and shipped in the archive
 - [x] `description`, `repository`, `keywords`, `categories`, `readme` set
 - [x] Pure Rust: no C dependencies, no subprocesses, no network

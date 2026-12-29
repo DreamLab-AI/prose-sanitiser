@@ -4,7 +4,7 @@
 
 ### Deterministic AI-provenance sanitiser and prose linter, in Rust
 
-[![Licence](https://img.shields.io/badge/Licence-(MIT%20OR%20Apache--2.0)%20AND%20MIT-blue?style=flat-square)](#licence)
+[![Licence](https://img.shields.io/badge/Licence-(MIT%20OR%20Apache--2.0)%20AND%20MIT%20AND%20Apache--2.0-blue?style=flat-square)](#licence)
 [![crates.io](https://img.shields.io/crates/v/prose-sanitiser?style=flat-square)](https://crates.io/crates/prose-sanitiser)
 [![CI](https://img.shields.io/github/actions/workflow/status/DreamLab-AI/prose-sanitiser/ci.yml?style=flat-square)](https://github.com/DreamLab-AI/prose-sanitiser/actions)
 
@@ -43,7 +43,7 @@ operating point, and the numbers are below.
 
 ## Where prose-sanitiser sits in the ecosystem
 
-`prose-sanitiser` (`v0.1.7`) is the publication-hygiene component of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for independent crates.io publication.
+`prose-sanitiser` (`v0.1.8`) is the publication-hygiene component of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for independent crates.io publication.
 
 | Sibling | Relationship |
 |:--------|:-------------|
@@ -281,9 +281,12 @@ both are carried beside every crate and inside every published archive.
 The parts ported or copied from other projects stay under those projects'
 licences. `prose-sanitiser-core`, `prose-sanitiser-unicode`,
 `prose-sanitiser-media`, `prose-sanitiser` and `prose-sanitiser-server` are
-therefore `(MIT OR Apache-2.0) AND MIT`: the choice in brackets covers the
-project's own work, and the last term applies whichever you choose. If you
-redistribute a crate or the binaries, keep the third-party licence files.
+therefore `(MIT OR Apache-2.0) AND MIT`, and `prose-sanitiser-slop` is
+`(MIT OR Apache-2.0) AND Apache-2.0`: the choice in brackets covers the
+project's own work, and the last term applies whichever you choose. The binaries
+are built from all of these crates and from `prose-sanitiser-uk`, whose spelling
+data has its own notice. If you redistribute a crate or the binaries, keep the
+third-party licence files.
 
 ## Third-party material
 

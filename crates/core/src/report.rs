@@ -166,7 +166,7 @@ impl ToolMeta {
         Self {
             name: name.into(),
             version: version.into(),
-            information_uri: "https://github.com/DreamLab-AI/agentbox".to_string(),
+            information_uri: "https://github.com/DreamLab-AI/prose-sanitiser".to_string(),
         }
     }
 

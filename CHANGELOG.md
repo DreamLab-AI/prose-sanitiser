@@ -7,6 +7,16 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.1.8] - unreleased
+
+### Security
+
+- **url 2.5.9 for RUSTSEC-2026-0592** (stack overflow in `Url::origin()` on nested
+  `blob:` URLs) and **curve25519-dalek 5.1.0 for RUSTSEC-2026-0620**, in
+  `Cargo.lock` only, so in the release binaries and in
+  `cargo install --locked`. The curve25519-dalek 4.1.3 that `c2pa` holds is
+  affected only on nightly compilers and is recorded in `deny.toml`.
+
 ### Changed
 
 - **`/clean` refuses a mistyped option with `400`.** A string `"true"` was read
@@ -14,6 +24,11 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   asked to keep. `null` still means absent.
 - **UK-English rules skip the lines the slop scan skips**: code fences,
   blockquotes and lines carrying the legacy ignore marker.
+- **`tier1-vocab` reports `testament` only in `testament to`**, no longer in
+  `Old Testament` or `last will and testament`. The ruleset is 2026.11.21.
+- **SARIF output names this repository as the tool's home page**
+  (`informationUri`), and the XMP rule names Adobe's present page. The old
+  addresses no longer answer.
 - **A bare pair after a do-pseudocleft reads as a verb** (`All he does is
   practise`). A plain copula keeps the noun.
 
@@ -34,8 +49,11 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   adapted. Both MIT licence texts and a `NOTICE` now ship with the crates
   concerned and in the release archives, which also gain the VarCon notice.
   `core`, `unicode`, `media`, `cli` and `server` are now `(MIT OR Apache-2.0)
-  AND MIT`. No published version up to 0.1.7 has these notices. Behaviour is
-  unchanged.
+  AND MIT`, and `slop` is `(MIT OR Apache-2.0) AND Apache-2.0`. No published
+  version up to 0.1.7 has these notices. The credits change no behaviour.
+- **A stray CANCEL TAG (U+E007F) is also reported as a payload** (`tag_block`);
+  it was listed only among the suspicious characters, and cleaning kept one that
+  directly follows an emoji. Cleaning now removes that too; whole flags stay.
 - **A child's timeout covers its stdin.** `run_capture` wrote stdin before the
   timer loop started, so a child that never read it could block for ever.
 - **Rewrite responses are capped at 64 MiB**; the body was read without limit.

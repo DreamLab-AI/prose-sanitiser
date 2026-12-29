@@ -55,6 +55,10 @@ fn the_sarif_envelope_is_exactly_2_1_0() {
     assert_eq!(sarif["version"], "2.1.0");
     assert_eq!(sarif["$schema"], SARIF_SCHEMA);
     assert_eq!(sarif["runs"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        sarif["runs"][0]["tool"]["driver"]["informationUri"],
+        env!("CARGO_PKG_REPOSITORY")
+    );
 }
 
 #[test]

@@ -1,6 +1,6 @@
 # prose-sanitiser
 
-The CLI layer of [prose-sanitiser](https://github.com/DreamLab-AI/agentbox): a
+The CLI layer of [prose-sanitiser](https://github.com/DreamLab-AI/prose-sanitiser): a
 deterministic AI-provenance sanitiser and prose linter.
 
 ## Binaries
@@ -114,10 +114,13 @@ as a whole is `(MIT OR Apache-2.0) AND MIT`. [`NOTICE`](NOTICE) lists the files;
 the texts are in [`LICENSE-watermarks-remover`](LICENSE-watermarks-remover) and
 [`LICENSE-claudish-to-english`](LICENSE-claudish-to-english).
 
-This crate was extracted from the agentbox `services/prose-sanitiser` tree,
-where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
-permissive per crate while the containing repository stays AGPL-3.0-only. That
-is not a contradiction — the AGPL governs the aggregate hosted service, not the
-licence of each part, and the grant travels with the crate. Since extraction
-the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
-longer sits inside a copyleft aggregate at all.
+That expression covers the files in this package. A program built from it also
+contains the other `prose-sanitiser-*` libraries, among them the design rules
+adapted from [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus
+(Apache-2.0) in `prose-sanitiser-slop` and the spelling table derived from
+[VarCon](https://github.com/en-wl/wordlist) in `prose-sanitiser-uk`, which has
+its own permissive notice, and further crates under their own licences. Whoever
+passes on a built program must keep the notices of all of them.
+
+This crate was extracted from an earlier project of ours, now retired. The
+project's own work is `MIT OR Apache-2.0`.

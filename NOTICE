@@ -5,7 +5,8 @@ The project's own work is offered under MIT OR Apache-2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE). Parts of this workspace are ported or copied from
 the projects below. Those parts stay under the licence of the project they came
 from, and that licence text and copyright notice must travel with them: the
-MIT OR Apache-2.0 choice does not extend to them.
+MIT OR Apache-2.0 choice does not extend to them. The command-line programs are
+built from all the library crates, so every section applies to them.
 
 This file covers the whole workspace, and the same text ships in each crate that
 sections 1 and 4 name. Paths are relative to the root of the repository,
@@ -128,7 +129,8 @@ Project:    Impeccable
 Author:     Paul Bakaus
 Address:    https://github.com/pbakaus/impeccable
 Licence:    Apache-2.0, "Copyright 2025 Paul Bakaus"; the text of the licence is
-            in LICENSE-APACHE
+            in LICENSE-APACHE. The prose-sanitiser-slop crate is therefore
+            (MIT OR Apache-2.0) AND Apache-2.0.
 Compared at commit 66630a0ead0ebf2935aca1ac6d8f0e1765223394 (17 April 2026)
 
 Adapted:
