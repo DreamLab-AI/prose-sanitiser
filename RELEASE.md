@@ -8,13 +8,21 @@ build can be repeated; a published version cannot be replaced, so it comes last.
 
 ## 1. Tagging
 
-All workspace crates share one version. Tag the release commit:
+All workspace crates share one version. First give the version's section in
+`CHANGELOG.md` its date, merge to `main` and wait for CI to pass on that commit.
+Then tag that commit:
 
 ```sh
 # prose-sanitiser:
 git tag -a v0.1.0 -m "prose-sanitiser v0.1.0"
 git push origin v0.1.0
 ```
+
+Publish the crates only when all four builds have passed and the eight files are
+checked. If a build fails for a passing reason, run it again. If it needs a code
+change, nothing is on crates.io and there is no GitHub Release yet: delete the tag
+here and on GitHub, fix, and start again, or take the next version number if anyone
+may have used the tag.
 
 ---
 

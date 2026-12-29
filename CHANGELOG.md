@@ -15,22 +15,31 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   `blob:` URLs) and **curve25519-dalek 5.1.0 for RUSTSEC-2026-0620**, in
   `Cargo.lock` only, so in the release binaries and in
   `cargo install --locked`. The curve25519-dalek 4.1.3 that `c2pa` holds is
-  affected only on nightly compilers and is recorded in `deny.toml`.
+  affected only on nightly compilers and is recorded in `deny.toml`. The lock
+  file also moves `serde`, `serde_json`, `ecdsa`, `p521`, `form_urlencoded` and
+  `pin-project-lite`.
 
 ### Changed
 
 - **`/clean` refuses a mistyped option with `400`.** A string `"true"` was read
   as `false`, so `keep_non_ai_metadata: "true"` stripped the metadata the client
   asked to keep. `null` still means absent.
-- **UK-English rules skip the lines the slop scan skips**: code fences,
-  blockquotes and lines carrying the legacy ignore marker.
+- **In `sanitise` and `SlopChecker`, UK-English rules now also skip** lines
+  carrying the legacy ignore marker, which `--fix --write` used to change, and
+  any line the slop scan takes to be inside a code fence. A line that starts with
+  inline code in three backticks is taken to open one, so UK spelling after it
+  may not be checked.
 - **`tier1-vocab` reports `testament` only in `testament to`**, no longer in
   `Old Testament` or `last will and testament`. The ruleset is 2026.11.21.
 - **SARIF output names this repository as the tool's home page**
   (`informationUri`), and the XMP rule names Adobe's present page. The old
   addresses no longer answer.
 - **A bare pair after a do-pseudocleft reads as a verb** (`All he does is
-  practise`). A plain copula keeps the noun.
+  practise`). A plain copula keeps the noun. Known fault: a noun can be
+  taken for a verb, as in `The work they do is practice for the exam`. These
+  findings have low confidence and are never applied automatically.
+- **An empty hidden payload is described as `no bytes`**, not as
+  `"" (not UTF-8)`.
 
 ### Fixed
 
@@ -53,14 +62,19 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   version up to 0.1.7 has these notices. The credits change no behaviour.
 - **The release archives carry the licences of everything the programs link**: the
   third-party crates, the Rust standard library and, on Linux, musl and libunwind.
-- **A stray CANCEL TAG (U+E007F) is also reported as a payload** (`tag_block`);
-  it was listed only among the suspicious characters, and cleaning kept one that
-  directly follows an emoji. Cleaning now removes that too; whole flags stay.
+- **A stray CANCEL TAG (U+E007F) is now always reported as a payload
+  (`tag_block`) and removed.** `sanitise` neither reported nor removed one
+  before; it now reports it as high, exits 1, and `--fix` deletes it.
+  `inspect-text` and `clean-text` already handled most, but passed over one
+  after an emoji, a symbol, a digit, `#`, `*` or a complete flag. The England,
+  Scotland and Wales flags are unchanged.
 - **A child's timeout covers its stdin.** `run_capture` wrote stdin before the
   timer loop started, so a child that never read it could block for ever.
 - **Rewrite responses are capped at 64 MiB**; the body was read without limit.
 - **Marker collisions no longer drop image data**: PNG keeps `acTL`, `fcTL`,
-  `fdAT`, `bKGD` and `sBIT`, and WebP keeps `ICCP`.
+  `fdAT`, `bKGD` and `sBIT`; WebP keeps `ICCP` when `--keep-non-ai-metadata` is
+  given (a default clean still removes it). Such a file is now reported as
+  possibly still marked, with exit 1.
 
 ## [0.1.7] - 2026-11-21
 
