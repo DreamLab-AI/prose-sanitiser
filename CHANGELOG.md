@@ -19,6 +19,23 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Fixed
 
+- **Missing credit added.** Much of `core`, `unicode`, `media`, `cli` and
+  `server` is a Rust port of
+  [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) by
+  Guillaume Meyer and contributors (MIT), with tables, comments, messages and
+  most rewrite prompts copied from it. The project was named, but its licence
+  notice was missing and `docs/UPSTREAM-DELTA.md` wrongly said that no code was
+  copied. The `simplify` and `simplify_md` prompts, and the sentence that adds
+  the original question to a prompt, are adapted from
+  [claudish-to-english](https://github.com/gvzdv/claudish-to-english) by Mike
+  Gvozdev (MIT), which was not credited at all. Nor was
+  [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus
+  (Apache-2.0), from which the rule set of the `slop-detect` design scanner is
+  adapted. Both MIT licence texts and a `NOTICE` now ship with the crates
+  concerned and in the release archives, which also gain the VarCon notice.
+  `core`, `unicode`, `media`, `cli` and `server` are now `(MIT OR Apache-2.0)
+  AND MIT`. No published version up to 0.1.7 has these notices. Behaviour is
+  unchanged.
 - **A child's timeout covers its stdin.** `run_capture` wrote stdin before the
   timer loop started, so a child that never read it could block for ever.
 - **Rewrite responses are capped at 64 MiB**; the body was read without limit.

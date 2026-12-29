@@ -3,7 +3,9 @@ name = "prose-sanitiser-unicode"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# Own work: MIT OR Apache-2.0. Parts from watermarks-remover: MIT.
+# See NOTICE.
+license = "(MIT OR Apache-2.0) AND MIT"
 repository.workspace = true
 description = "Deterministic invisible-Unicode surgery for prose: decodes variation-selector, tag-block and zero-width steganographic payloads, detects UTS #39 homoglyph and mixed-script substitution, and applies a context-aware bidi policy (Trojan Source in code, balanced controls preserved in RTL prose)."
 keywords = ["unicode", "homoglyph", "steganography", "security", "confusables"]

@@ -81,7 +81,8 @@ git push origin v0.1.0
 
 This repository carries `.github/workflows/release.yml`. Pushing a `v*` tag
 triggers the workflow automatically. It can also be re-run manually via
-`workflow_dispatch` with an existing tag.
+`workflow_dispatch` with an existing tag, but not for tags up to v0.1.7: they have
+no third-party notices, so the packaging step fails.
 
 ### What the workflow does
 
@@ -98,7 +99,9 @@ triggers the workflow automatically. It can also be re-run manually via
    Linux builds link against musl for fully static binaries.
 
 2. **Package** each target's binaries (stripped), `LICENSE-MIT`,
-   `LICENSE-APACHE` and `README.md` into a tar.gz archive, with a `.sha256`
+   `LICENSE-APACHE`, the third-party licences (`LICENSE-watermarks-remover`,
+   `LICENSE-claudish-to-english`, `LICENSE-VarCon`), `NOTICE` and `README.md`
+   into a tar.gz archive, with a `.sha256`
    companion:
    - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz`
    - `prose-sanitiser-v0.1.0-x86_64-unknown-linux-musl.tar.gz.sha256`

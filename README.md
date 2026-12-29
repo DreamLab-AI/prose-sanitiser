@@ -4,11 +4,11 @@
 
 ### Deterministic AI-provenance sanitiser and prose linter, in Rust
 
-[![Licence](https://img.shields.io/badge/Licence-MIT%20OR%20Apache--2.0-blue?style=flat-square)](LICENSE-MIT)
+[![Licence](https://img.shields.io/badge/Licence-(MIT%20OR%20Apache--2.0)%20AND%20MIT-blue?style=flat-square)](#licence)
 [![crates.io](https://img.shields.io/crates/v/prose-sanitiser?style=flat-square)](https://crates.io/crates/prose-sanitiser)
 [![CI](https://img.shields.io/github/actions/workflow/status/DreamLab-AI/prose-sanitiser/ci.yml?style=flat-square)](https://github.com/DreamLab-AI/prose-sanitiser/actions)
 
-[What it is](#what-is-prose-sanitiser) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-prose-sanitiser-sits-in-the-ecosystem) · [CLI guide](README-CLI.md)
+[What it is](#what-is-prose-sanitiser) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Measured](#measured) · [VisionFlow](#where-prose-sanitiser-sits-in-the-ecosystem) · [CLI guide](README-CLI.md) · [Third-party material](#third-party-material)
 
 </div>
 
@@ -272,11 +272,27 @@ house-style budgets and labelled accordingly.
 
 ## Licence
 
-**MIT OR Apache-2.0**, at your option.
+The project's own work is **MIT OR Apache-2.0**, at your option.
 
 Copyright (c) 2026 DreamLab AI Consulting Ltd and contributors. The full texts
 are in [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE), and
 both are carried beside every crate and inside every published archive.
 
-Vendored VarCon data (in `prose-sanitiser-uk`) keeps its own permissive notice;
-see `crates/uk/data/LICENSE-VarCon`.
+The parts ported or copied from other projects stay under those projects'
+licences. `prose-sanitiser-core`, `prose-sanitiser-unicode`,
+`prose-sanitiser-media`, `prose-sanitiser` and `prose-sanitiser-server` are
+therefore `(MIT OR Apache-2.0) AND MIT`: the choice in brackets covers the
+project's own work, and the last term applies whichever you choose. If you
+redistribute a crate or the binaries, keep the third-party licence files.
+
+## Third-party material
+
+| Project | Licence | What derives from it |
+|:--------|:--------|:---------------------|
+| [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) by Guillaume Meyer and contributors | MIT, [LICENSE-watermarks-remover](LICENSE-watermarks-remover) | The invisible-Unicode, image and container layers, the audits, the rewrite layer with most of its prompts, the HTTP service and most of the commands began as a Rust port of its Python scripts |
+| [claudish-to-english](https://github.com/gvzdv/claudish-to-english) by Mike Gvozdev | MIT, [LICENSE-claudish-to-english](LICENSE-claudish-to-english) | The `simplify` and `simplify_md` rewrite prompts, and the sentence that adds the original question to a prompt, are adapted from its system prompts |
+| [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus | Apache-2.0, [LICENSE-APACHE](LICENSE-APACHE) | Most rule names, and some thresholds and font names, of the design scanner in `prose-sanitiser-slop` (`slop-detect`) |
+| [VarCon](https://github.com/en-wl/wordlist) by Kevin Atkinson, Benjamin Titze and others | Permissive, [LICENSE-VarCon](crates/uk/data/LICENSE-VarCon) | The spelling data in `prose-sanitiser-uk` |
+
+[NOTICE](NOTICE) gives the commits compared, the files concerned and what this
+project added.

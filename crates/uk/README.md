@@ -99,9 +99,12 @@ so one setting governs every checker in the workspace.
 
 ## Data provenance
 
-The dialect data is [VarCon](https://wordlist.aspell.net/varcon-readme/)
-2020.12.07 by Kevin Atkinson and Benjamin Titze, part of the SCOWL project,
-vendored verbatim at `data/varcon.txt`. Provenance, upstream URL, SHA-256 and
+The dialect data is [VarCon](https://wordlist.aspell.net/varcon-readme/) by Kevin
+Atkinson and Benjamin Titze, part of the SCOWL project, vendored verbatim at
+`data/varcon.txt`. The copy is from the project's `v1` branch, where the file last
+changed in commit `1605448f6522e9dd432287eff44dfa7232b39c94` (July 2024). The
+README on that branch still gives the version as 2020.12.07, but the file differs
+from the one at the tag `rel-2020.12.07`. Provenance, upstream URL, SHA-256 and
 the full licence are in [`data/LICENSE-VarCon`](data/LICENSE-VarCon). The notice
 is permissive and MIT/BSD-equivalent with no copyleft, which is what allows it
 inside a crate published as `MIT OR Apache-2.0`.
@@ -278,8 +281,8 @@ where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs
 permissive per crate while the containing repository stays AGPL-3.0-only. That
 is not a contradiction — the AGPL governs the aggregate hosted service, not the
 licence of each part, and the grant travels with the crate. Since extraction
-this repository is `MIT OR Apache-2.0` throughout, so the grant no longer sits
-inside a copyleft aggregate at all.
+the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
+longer sits inside a copyleft aggregate at all.
 ## Publishing checklist
 
 Publication candidate. Before `cargo publish`:

@@ -1,0 +1,162 @@
+prose-sanitiser: third-party notices
+====================================
+
+The project's own work is offered under MIT OR Apache-2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE). Parts of this workspace are ported or copied from
+the projects below. Those parts stay under the licence of the project they came
+from, and that licence text and copyright notice must travel with them: the
+MIT OR Apache-2.0 choice does not extend to them.
+
+This file covers the whole workspace, and the same text ships in each crate that
+sections 1 and 4 name. Paths are relative to the root of the repository,
+https://github.com/DreamLab-AI/prose-sanitiser.
+
+
+1. watermarks-remover
+---------------------
+
+Project:    watermarks-remover
+Author:     Guillaume Meyer and contributors
+Address:    https://github.com/guillaumemeyer/watermarks-remover
+Licence:    MIT, "Copyright (c) 2026 Guillaume Meyer and contributors"; full
+            text, byte for byte, in LICENSE-watermarks-remover. Until 22 August
+            2026 that project's copyright line read "Copyright (c) 2026
+            watermarks-remover contributors".
+Compared at commits
+            dc0ff78f39bedfe0a1986eef54efb297645372ba (v0.5.0, 14 August 2026)
+            10b79b46ac6b1ea8953864dabe12ceba0aee6a77 (v0.6.0, 26 August 2026)
+
+This repository's history begins on 2 September 2026 with a Rust port of an
+earlier Python tool, whose provenance scripts began as watermarks-remover. The
+commit they were taken from is not recorded. Of that project's releases, v0.5.0
+shares the most text with the first port, and the additions made here in 0.1.1
+follow v0.6.0.
+
+Ported from Python to Rust. The scripts are in service/scripts/ of that project:
+
+  common.py            crates/core/src/binary.rs, crates/core/src/confidence.rs,
+                       crates/core/src/lib.rs (the console and JSON helpers),
+                       crates/media/src/io.rs, crates/media/src/proc.rs
+  text_unicode.py      crates/unicode/src/lib.rs, decide.rs, tables.rs and
+                       report.rs
+  image_meta.py        crates/media/src/image/*.rs, except c2pa_read.rs and
+                       jumbf.rs
+  container_meta.py    crates/media/src/container/, except ooxml/wordml.rs
+  format_dispatch.py   crates/cli/src/dispatch.rs
+  audit_lib.py, audit_dir.py
+                       crates/cli/src/audit/mod.rs, crates/cli/src/bin/audit_dir.rs
+  audit_website.py     crates/cli/src/audit/website/, and
+                       crates/cli/src/bin/audit_website.rs
+  rewrite_text.py      crates/cli/src/rewrite/*.rs, and
+                       crates/cli/src/bin/rewrite_text.rs
+  inspect_*.py, clean_text.py, clean_image.py, clean_file.py
+                       the files of the same names in crates/cli/src/bin/
+  server.py            crates/server/src/lib.rs and openapi.rs, and
+                       crates/server/src/bin/prose-sanitiser-server.rs
+
+The ports keep much of the scripts' structure, and many of their function names,
+tables, comments, messages and command-line help texts. README-CLI.md and
+crates/server/README.md repeat a few of those help texts and comments.
+
+Copied without change of wording:
+
+  crates/cli/src/rewrite/prompts.rs: the prompts "paraphrase", "humanize",
+  "code", "backtranslate_out", "backtranslate_back", "structural_outline" and
+  "structural_write", from rewrite_text.py. The combined back-translation and
+  outline prompts in crates/cli/src/rewrite/mod.rs come from the same script.
+  crates/core/src/binary.rs: the table of binary file signatures and labels.
+
+Test material: some inputs and expected values in the test files beside the
+modules above follow that project's tests/, and
+crates/cli/tests/fixtures/layer_a_decisions.json records decisions of the Python
+code.
+
+Summary of changes: rewritten in Rust; image and container surgery moved to the
+img-parts, lopdf, quick-xml and zip crates; findings gained spans, rule names and
+severities; the tables were extended. Added by this project: homoglyph and
+mixed-script analysis based on Unicode UTS #39 (replacing that project's table
+of 71 look-alike letters), payload decoding and the bidirectional-text policy in
+crates/unicode, C2PA manifest reading, the "sanitise" command, SARIF and JSON
+Lines output (watermarks-remover has its own SARIF export from v0.6.0), the
+crates/uk crate, and the prose scanner in crates/slop. For the design scanner in
+crates/slop see section 4.
+
+
+2. claudish-to-english
+----------------------
+
+Project:    claudish-to-english
+Author:     Mike Gvozdev
+Address:    https://github.com/gvzdv/claudish-to-english
+Licence:    MIT, "Copyright (c) 2026 Mike Gvozdev"; full text, byte for byte, in
+            LICENSE-claudish-to-english
+Compared at commit 5b9f086ac6844af378fc7888c668d3df7ff79dc3 (10 August 2026)
+
+Adapted:
+
+  crates/cli/src/rewrite/prompts.rs: the prompts "simplify" and "simplify_md",
+  from the system prompts in rewrite.sh and rewrite-md.sh. The opening is
+  reworded from an instruction about a role to one about the text below it, the
+  sentences are reordered, and a {TEXT} placeholder is added.
+  CONTEXT_SUFFIX in the same file, the sentence that passes on the original
+  question, from the matching sentence in rewrite.sh, reworded. The limit of 800
+  characters on that question, in crates/cli/src/rewrite/mod.rs, is also there.
+
+
+3. VarCon
+---------
+
+Project:    VarCon, part of SCOWL
+Author:     Kevin Atkinson, Benjamin Titze and others named in the notice
+Address:    https://github.com/en-wl/wordlist
+Licence:    permissive; notices and terms in crates/uk/data/LICENSE-VarCon,
+            which is LICENSE-VarCon in the release archives
+
+  crates/uk/data/varcon.txt is an unmodified copy of varcon/varcon.txt from that
+  project's v1 branch, where the file last changed in commit
+  1605448f6522e9dd432287eff44dfa7232b39c94 (16 July 2024). The README on that
+  branch still gives the version as 2020.12.07, but the file differs from the one
+  at the tag rel-2020.12.07.
+  crates/uk/build.rs derives from it the spelling table that is compiled into
+  the prose-sanitiser-uk library and the command-line binaries.
+
+
+4. Impeccable
+-------------
+
+Project:    Impeccable
+Author:     Paul Bakaus
+Address:    https://github.com/pbakaus/impeccable
+Licence:    Apache-2.0, "Copyright 2025 Paul Bakaus"; the text of the licence is
+            in LICENSE-APACHE
+Compared at commit 66630a0ead0ebf2935aca1ac6d8f0e1765223394 (17 April 2026)
+
+Adapted:
+
+  the rule set of the design scanner, crates/slop/src/design/ (the "slop-detect"
+  command). 17 of its 20 rule names, and some thresholds and font names, are the
+  same as Impeccable's.
+
+Changed: the checks and messages are written differently, and three rules are
+added. The scanner is a Rust port of an earlier Python script, slop-detect.py,
+whose author is not recorded here.
+
+Impeccable's own notice file, NOTICE.md at that commit, reads:
+
+  | # Notice
+  |
+  | Impeccable
+  | Copyright 2025-2026 Paul Bakaus
+  |
+  | ## Anthropic frontend-design Skill
+  |
+  | The `impeccable` skill in this project builds on Anthropic's original frontend-design skill.
+  |
+  | **Original work:** https://github.com/anthropics/skills/tree/main/skills/frontend-design
+  | **Original license:** Apache License 2.0
+  | **Copyright:** 2025 Anthropic, PBC
+  |
+  | This project extends the original with:
+  | - 7 domain-specific reference files (typography, color-and-contrast, spatial-design, motion-design, interaction-design, responsive-design, ux-writing)
+  | - 23 commands
+  | - Expanded patterns and anti-patterns

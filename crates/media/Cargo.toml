@@ -3,7 +3,9 @@ name = "prose-sanitiser-media"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# Own work: MIT OR Apache-2.0. Parts from watermarks-remover: MIT.
+# See NOTICE.
+license = "(MIT OR Apache-2.0) AND MIT"
 repository.workspace = true
 description = "Lossless container-level provenance surgery: C2PA/JUMBF, EXIF, XMP and IPTC removal from PNG/JPEG/WebP, and metadata scrubbing for SVG, PDF, OOXML, ODF, HTML and Markdown."
 keywords = ["c2pa", "exif", "xmp", "metadata", "provenance"]

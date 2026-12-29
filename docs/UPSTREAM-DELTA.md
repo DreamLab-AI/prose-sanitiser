@@ -1,12 +1,18 @@
 # Upstream delta: watermarks-remover v0.6.0
 
-prose-sanitiser began as a clean-room Rust port of the deterministic layers of
+prose-sanitiser began as a Rust port of the deterministic layers of
 [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover),
-which it credits in the changelog. Upstream shipped v0.3.0 to v0.6.0 between
+which it credits in the changelog and in [`NOTICE`](../NOTICE). Upstream shipped v0.3.0 to v0.6.0 between
 mid-August and 26 August 2026. This page records the comparison made on
 3 September 2026 so the next one starts from a known point. Upstream is under
-its own licence; ideas and test vectors were ported, code was not copied, and
-this workspace stays MIT OR Apache-2.0.
+the MIT licence. The port follows its Python code closely and copies text from
+it, including tables, comments, messages and most of the rewrite prompts, so its
+licence and copyright notice apply to those parts; they are in
+[`LICENSE-watermarks-remover`](../LICENSE-watermarks-remover). The project's own
+work is MIT OR Apache-2.0.
+
+*Corrected in December 2026.* Earlier versions of this page called the port
+"clean-room" and said that "code was not copied". Neither was true.
 
 ## Ported in 0.1.1
 
