@@ -51,6 +51,8 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   `core`, `unicode`, `media`, `cli` and `server` are now `(MIT OR Apache-2.0)
   AND MIT`, and `slop` is `(MIT OR Apache-2.0) AND Apache-2.0`. No published
   version up to 0.1.7 has these notices. The credits change no behaviour.
+- **The release archives carry the licences of everything the programs link**: the
+  third-party crates, the Rust standard library and, on Linux, musl and libunwind.
 - **A stray CANCEL TAG (U+E007F) is also reported as a payload** (`tag_block`);
   it was listed only among the suspicious characters, and cleaning kept one that
   directly follows an emoji. Cleaning now removes that too; whole flags stay.
