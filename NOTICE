@@ -137,9 +137,12 @@ Adapted:
   command). 17 of its 20 rule names, and some thresholds and font names, are the
   same as Impeccable's.
 
-Changed: the checks and messages are written differently, and three rules are
-added. The scanner is a Rust port of an earlier Python script, slop-detect.py,
-whose author is not recorded here.
+Changed: the checks are written differently and most messages are reworded,
+though a few keep phrases from Impeccable's catalogue
+(content/site/anti-patterns-catalog.js at that commit), such as "kills
+scannability". Some rules are renamed, narrowed or added. The scanner is a Rust
+port of an earlier Python script, slop-detect.py, whose author is not recorded
+here.
 
 Impeccable's own notice file, NOTICE.md at that commit, reads:
 
