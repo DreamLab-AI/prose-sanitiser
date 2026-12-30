@@ -1,7 +1,7 @@
 # prose-sanitiser-server
 
 HTTP service exposing the
-[prose-sanitiser](https://github.com/DreamLab-AI/agentbox) cleaning pipeline, so
+[prose-sanitiser](https://github.com/DreamLab-AI/prose-sanitiser) cleaning pipeline, so
 an agent skill, a CI job or a web app can call it without running the CLIs
 locally.
 
@@ -84,10 +84,5 @@ the package as a whole is `(MIT OR Apache-2.0) AND MIT`. [`NOTICE`](NOTICE) list
 the files; the text is in
 [`LICENSE-watermarks-remover`](LICENSE-watermarks-remover).
 
-This crate was extracted from the agentbox `services/prose-sanitiser` tree,
-where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
-permissive per crate while the containing repository stays AGPL-3.0-only. That
-is not a contradiction — the AGPL governs the aggregate hosted service, not the
-licence of each part, and the grant travels with the crate. Since extraction
-the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
-longer sits inside a copyleft aggregate at all.
+This crate was extracted from an earlier project of ours, now retired. The
+project's own work is `MIT OR Apache-2.0`.

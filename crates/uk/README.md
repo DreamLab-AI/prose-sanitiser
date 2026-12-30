@@ -276,21 +276,15 @@ Copyright (c) 2026 DreamLab AI Consulting Ltd and contributors. The full texts
 are in [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE)
 beside this file, and both ship inside the published archive.
 
-This crate was extracted from the agentbox `services/prose-sanitiser` tree,
-where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
-permissive per crate while the containing repository stays AGPL-3.0-only. That
-is not a contradiction — the AGPL governs the aggregate hosted service, not the
-licence of each part, and the grant travels with the crate. Since extraction
-the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
-longer sits inside a copyleft aggregate at all.
+This crate was extracted from an earlier project of ours, now retired. The
+project's own work is `MIT OR Apache-2.0`.
+
 ## Publishing checklist
 
 Publication candidate. Before `cargo publish`:
 
-- [x] **Licence position settled.** `MIT OR Apache-2.0` per
-      [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) (2026-09-03, accepted), and unconditionally so
-      since extraction: this repository is permissive throughout, with no
-      copyleft aggregate above it. `LICENSE-MIT` and `LICENSE-APACHE` present
+- [x] **Licence position settled.** `MIT OR Apache-2.0`,
+      decided 3 September 2026. `LICENSE-MIT` and `LICENSE-APACHE` present
       beside every crate and shipped in the archive
 - [x] `description`, `repository`, `keywords`, `categories`, `readme` set
 - [x] Vendored data licence-cleared, attributed and hash-pinned in `data/`

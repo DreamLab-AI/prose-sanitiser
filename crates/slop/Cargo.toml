@@ -3,7 +3,9 @@ name = "prose-sanitiser-slop"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# Own work: MIT OR Apache-2.0. Design scanner rule set adapted from Impeccable: Apache-2.0.
+# See NOTICE.
+license = "(MIT OR Apache-2.0) AND Apache-2.0"
 repository.workspace = true
 description = "Deterministic AI writing-tell scanners: lexical, structural and narrative slop rules for prose and Markdown, plus design anti-pattern detection for source. Report-only, no model, no network."
 keywords = ["slop", "ai-detection", "linter", "prose", "writing"]

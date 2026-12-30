@@ -5,8 +5,10 @@
 #
 # Artefacts per target: prose-sanitiser-<tag>-<target>.tar.gz + .sha256, containing
 # the binaries (inspect-text clean-text inspect-image clean-image inspect-file clean-file audit-dir audit-website rewrite-text slop-scan slop-detect sanitise), every
-# LICENSE-* file, NOTICE and README.md. The binaries contain third-party code, so
-# packaging fails if a notice is missing (tags up to v0.1.7 have none).
+# LICENSE-* file, NOTICE, README.md and the notices release/notices.sh writes for
+# the linked crates, the Rust standard library and musl. The binaries contain
+# third-party code, so packaging fails if a notice is missing (tags up to v0.1.7
+# have none).
 #
 # crates.io publication is deliberately NOT done here: it is a manual,
 # credentialled step described in RELEASE.md, run after the tag is cut.
@@ -53,7 +55,7 @@ jobs:
       - name: Install toolchain and target
         run: |
           set -euo pipefail
-          rustup toolchain install stable --profile minimal --no-self-update
+          rustup toolchain install stable --profile minimal --component rust-src --no-self-update
           rustup default stable
           rustup target add "${{ matrix.target }}"
           if [[ "${{ matrix.target }}" == *linux-musl ]]; then
@@ -78,6 +80,7 @@ jobs:
           cp LICENSE-MIT LICENSE-APACHE LICENSE-watermarks-remover \
             LICENSE-claudish-to-english crates/uk/data/LICENSE-VarCon NOTICE \
             README.md "$stage/"
+          bash release/notices.sh "${{ matrix.target }}" "$stage"
           mkdir -p dist
           tar -C "$(dirname "$stage")" -czf "dist/$name.tar.gz" "$name"
           ( cd dist && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256" )

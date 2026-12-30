@@ -1,7 +1,8 @@
 # cargo-deny policy. Checked in CI (see .github/workflows/ci.yml) and locally
 # with `cargo deny check`. Licences are an allow-list of permissive terms only:
-# our own work is MIT OR Apache-2.0, some ported parts are MIT (see NOTICE), and
-# the workspace must stay publishable under those terms.
+# our own work is MIT OR Apache-2.0, some ported or adapted parts are MIT or
+# Apache-2.0 only (see NOTICE), and the workspace must stay publishable under
+# those terms.
 
 [graph]
 all-features = true

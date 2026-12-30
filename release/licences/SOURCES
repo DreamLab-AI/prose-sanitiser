@@ -1,0 +1,34 @@
+Licence files of crates whose package on crates.io has none.
+
+Each file but one, the last below, is an unchanged copy from the crate's own
+repository, at the commit named in the package's .cargo_vcs_info.json, fetched
+on 29 December 2026. The
+directory is the crate's name and version, so a new version needs a new entry;
+release/notices.sh stops until it has one.
+
+crate                 repository                                   commit                                    files
+alloc-stdlib 0.2.4    https://github.com/dropbox/rust-alloc-no-stdlib   ae42d22078b98549e987d2f03d12df7b984fde47  LICENSE
+asn1-rs-impl 0.2.0    https://github.com/rusticata/asn1-rs              a20e5f7319c896737ad0f2557037817b91ad854f  LICENSE-APACHE, LICENSE-MIT
+c2pa 0.91.7           https://github.com/contentauth/c2pa-rs            a5ce78b78a22d2ed8186b5ee3fe5f02b275822e0  LICENSE-APACHE, LICENSE-MIT
+delegate 0.8.0        https://github.com/kobzol/rust-delegate           e2880cf7b69684aaab86855aa128d9fb0321b0c9  LICENSE-APACHE, LICENSE-MIT
+iref-core 3.2.2       https://github.com/timothee-haudebourg/iref       28add683f31d48caad073dcf6bd29fcc0ef90ee8  LICENSE-APACHE, LICENSE-MIT
+jfifdump 0.6.0        https://github.com/vstroebel/jfifdump             013c03f3e5a7405974ddd1469d0ce4219c8b225b  LICENSE-APACHE, LICENSE-MIT
+rasn-cms 0.28.14      https://github.com/librasn/rasn                   398c530cb0a4e1a2ab9515eac5da79111dd3014e  LICENCE-APACHE, LICENCE-MIT
+rasn-ocsp 0.28.14     https://github.com/librasn/rasn                   398c530cb0a4e1a2ab9515eac5da79111dd3014e  LICENCE-APACHE, LICENCE-MIT
+rasn-pkix 0.28.14     https://github.com/librasn/rasn                   398c530cb0a4e1a2ab9515eac5da79111dd3014e  LICENCE-APACHE, LICENCE-MIT
+whatlang 0.16.4       https://github.com/greyblake/whatlang-rs          e599339cf9ad5fc29fc9d46dd4ad8d3f851c3143  LICENSE
+
+No licence text in the package or in the repository at that commit:
+
+btree-range-map 0.7.2, range-traits 0.3.2, static-regular-grammar 2.0.2
+    Used only while building: the last is a procedural macro and the others are
+    its dependencies. The README of each offers MIT or Apache-2.0.
+
+Standard text added here, because neither the package nor the repository has one:
+
+siphasher 1.0.3
+    Linked. Its COPYING, which is in the package and goes into the archives beside
+    this text, names the copyright holders and offers Apache-2.0 or MIT by link.
+    Apache-2.0 is taken. LICENSE-APACHE is the unchanged text at
+    https://www.apache.org/licenses/LICENSE-2.0.txt, the address COPYING gives,
+    fetched on 29 December 2026. It is not a file of the crate's authors.

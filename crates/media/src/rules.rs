@@ -47,7 +47,7 @@ const C2PA_SPEC: &str =
 const SOFT_BINDING: &str =
     "https://spec.c2pa.org/specifications/specifications/2.4/softbinding/Decoupled.html";
 const PNG_EXIF: &str = "https://ftp-osl.osuosl.org/pub/libpng/documents/pngext-1.5.0.html";
-const XMP_SPEC: &str = "https://developer.adobe.com/xmp/docs/XMPSpecifications/";
+const XMP_SPEC: &str = "https://developer.adobe.com/xmp/docs/xmp-specifications/";
 const PDF_SPEC: &str =
     "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf";
 const OOXML_SPEC: &str =

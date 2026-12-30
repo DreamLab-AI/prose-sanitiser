@@ -1,7 +1,7 @@
 # prose-sanitiser-media
 
 Container-level provenance surgery for
-[prose-sanitiser](https://github.com/DreamLab-AI/agentbox), plus the filesystem
+[prose-sanitiser](https://github.com/DreamLab-AI/prose-sanitiser), plus the filesystem
 helpers it needs.
 
 Removal is byte-level and structural: a chunk or part is deleted and the file
@@ -159,13 +159,9 @@ the package as a whole is `(MIT OR Apache-2.0) AND MIT`. [`NOTICE`](NOTICE) list
 the files; the text is in
 [`LICENSE-watermarks-remover`](LICENSE-watermarks-remover).
 
-This crate was extracted from the agentbox `services/prose-sanitiser` tree,
-where [agentbox ADR-2030](https://github.com/DreamLab-AI/agentbox/blob/main/docs/adr/ADR-2030-permissive-licensing-for-publishable-service-crates.md) settled the position: a service crate is
-permissive per crate while the containing repository stays AGPL-3.0-only. That
-is not a contradiction — the AGPL governs the aggregate hosted service, not the
-licence of each part, and the grant travels with the crate. Since extraction
-the project's own work in this repository is `MIT OR Apache-2.0`, so the grant no
-longer sits inside a copyleft aggregate at all.
+This crate was extracted from an earlier project of ours, now retired. The
+project's own work is `MIT OR Apache-2.0`.
+
 ## Publishing position
 
 Not a first-wave publication candidate. The licences are clean and the default
