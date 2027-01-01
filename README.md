@@ -43,7 +43,7 @@ operating point, and the numbers are below.
 
 ## Where prose-sanitiser sits in the ecosystem
 
-`prose-sanitiser` (`v0.1.8`) is the publication-hygiene component of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for independent crates.io publication.
+`prose-sanitiser` (`v0.1.9`) is the publication-hygiene component of the **[VisionFlow](https://github.com/DreamLab-AI/VisionFlow)** estate, extracted from the retired Agentbox runtime for independent crates.io publication.
 
 | Sibling | Relationship |
 |:--------|:-------------|
