@@ -862,9 +862,9 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
-version = "4.1.3"
+version = "4.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
+checksum = "00ec63202285a38b173f6a32e4d8accb41002d00329bffad4e59b9f2741dc8e2"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
@@ -1120,7 +1120,7 @@ version = "2.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9"
 dependencies = [
- "curve25519-dalek 4.1.3",
+ "curve25519-dalek 4.1.4",
  "ed25519 2.2.3",
  "rand_core 0.6.4",
  "serde",
@@ -1194,7 +1194,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2465,7 +2465,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "clap",
  "flate2",
@@ -2485,7 +2485,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-core"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "serde",
  "serde_json",
@@ -2496,7 +2496,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-media"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "c2pa",
  "crc32fast",
@@ -2517,7 +2517,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-server"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -2532,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-slop"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "prose-sanitiser-core",
  "prose-sanitiser-uk",
@@ -2543,7 +2543,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-uk"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "prose-sanitiser-core",
  "pulldown-cmark",
@@ -2552,7 +2552,7 @@ dependencies = [
 
 [[package]]
 name = "prose-sanitiser-unicode"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "prose-sanitiser-core",
  "serde_json",
@@ -2926,15 +2926,15 @@ dependencies = [
 
 [[package]]
 name = "rustix"
-version = "1.1.4"
+version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
  "bitflags 2.13.1",
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3445,7 +3445,7 @@ dependencies = [
  "getrandom 0.3.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

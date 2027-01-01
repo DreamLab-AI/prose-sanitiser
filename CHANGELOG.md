@@ -7,6 +7,16 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.1.9] - 2027-01-01
+
+### Security
+
+- **curve25519-dalek 4.1.4 for RUSTSEC-2026-0620 and rustix 1.1.6 for
+  RUSTSEC-2026-0486**, in `Cargo.lock` only, so in the release binaries and in
+  `cargo install --locked`. The exception in `deny.toml` for the first is gone.
+  `rsa` (RUSTSEC-2023-0071) stays: the fixed 0.10.0 is not yet accepted by
+  `c2pa`, and no private key is used here. No other change.
+
 ## [0.1.8] - 2026-12-30
 
 ### Security
